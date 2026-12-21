@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6edda">
+<title>Birlikte Çiziyor, Birlikte Yazıyoruz | Hayal Raflarımız</title>
+<link rel="stylesheet" href="library.css?v=2">
+<script defer src="app.js?v=3"></script>
+</head>
+<body class="library-page">
+<a class="skip-link" href="#shelves">Kitaplara git</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="identity"><span class="brand-logo"><img src="bartin-universitesi-logo.webp" alt="" width="1933" height="2048"></span><span class="identity-text">BARTIN ÜNİVERSİTESİ<br><small>Bilgi ve Belge Yönetimi Bölümü<br>Gönüllülük Projesi</small></span></div>
+    <div class="head-actions"><button type="button" class="icon-button" id="project" aria-label="Proje hakkında" title="Proje hakkında"><span aria-hidden="true">i</span></button><button type="button" class="icon-button" id="settingsHome" aria-label="Okuma ayarları" title="Okuma ayarları"><span aria-hidden="true">⚙</span></button></div>
+  </div>
+  <div class="hero">
+    <h1>Birlikte Çiziyor,<br><span>Birlikte Yazıyoruz</span></h1>
+    <p>Küçük ellerden büyük hayallere.</p>
+    <div class="hero-actions"><button class="pill primary" id="randomBook" disabled><span aria-hidden="true">✦</span> Bana bir kitap seç</button><button class="pill outline" id="favoriteFilter" aria-pressed="false" disabled><span aria-hidden="true">♡</span> Favoriler</button></div>
+  </div>
+</header>
+<main class="library-main">
+  <section id="continueCard" class="continue-card" hidden aria-label="Kaldığın yerden devam et">
+    <img id="continueCover" alt="" loading="lazy">
+    <div class="continue-text"><small>Kaldığın yerden devam et</small><strong id="continueTitle"></strong><span id="continuePage"></span></div>
+    <button id="continueBtn" class="icon-button primary" aria-label="Kaldığın yerden devam et"><span aria-hidden="true">▶</span></button>
+  </section>
+  <div class="library-heading"><div><h2>Hayal raflarımız</h2><p>Bir kitap seç, maceraya katıl.</p></div><span id="bookCount" class="count">12 kitap</span></div>
+  <div id="shelves" class="bookcase" aria-label="Kitap rafları" tabindex="-1"><p class="loading">Kitaplar hazırlanıyor…</p></div>
+  <p id="homeStatus" class="home-status" role="status" aria-live="polite"></p>
+</main>
+<footer class="site-footer">
+  <strong class="footer-name">Birlikte Çiziyor, Birlikte Yazıyoruz</strong>
+  <p>Her çizgi bir hikâye, her hikâye bir dünya.</p>
+  <nav class="footer-links" aria-label="Proje ve bilgilendirme">
+    <button id="projectFooter" class="text-button">Projemiz</button>
+    <button id="privacyFooter" class="text-button">Gizlilik ve KVKK</button>
+    <button id="accessFooter" class="text-button">Erişilebilirlik</button>
+    <button id="feedbackFooter" class="text-button">Geri bildirim</button>
+  </nav>
+  <p class="footer-year">Gönüllülük Projesi · 2026</p>
+</footer>
+<dialog id="reader" aria-labelledby="title">
+  <div class="reader-shell">
+    <header class="reader-top reader-chrome">
+      <button id="close" class="icon-button" title="Kütüphaneye dön" aria-label="Kütüphaneye dön">‹</button>
+      <h2 id="title"></h2>
+      <button id="bookmark" class="icon-button" title="Sayfayı ayraçla işaretle" aria-label="Sayfayı ayraçla işaretle" aria-pressed="false">♧</button>
+      <button id="full" class="icon-button" title="Tam ekran" aria-label="Tam ekran" aria-pressed="false">⛶</button>
+    </header>
+    <div id="stage" class="reader-stage" aria-label="Kitap sayfası; sayfa değiştirmek için kaydırabilirsin">
+      <div id="pageArea" class="page-area">
+        <div id="pageFrame" class="page-frame"><img id="page" alt="Kitap sayfası" draggable="false"></div>
+        <div id="spreadFrame" class="page-frame spread-frame" hidden><img id="spreadPage" alt="" draggable="false"></div>
+      </div>
+      <div id="pageLoading" class="page-loading" hidden>Sayfa yükleniyor…</div>
+      <div id="zoomTools" class="zoom-tools" hidden><button class="icon-button" id="zoomOut" aria-label="Uzaklaştır">−</button><span id="zoomLevel">100%</span><button class="icon-button" id="zoomIn" aria-label="Yakınlaştır">+</button></div>
+      <button id="showControls" class="show-controls icon-button" aria-label="Kontrolleri göster" hidden>⋯</button>
+    </div>
+    <section class="reader-bottom reader-chrome" aria-label="Okuma ve seslendirme kontrolleri">
+      <div class="page-position"><button class="text-button" id="gallery" aria-label="Sayfa galerisi"><span aria-hidden="true">▦</span> <span id="number"></span></button><progress id="pageProgress" value="1" max="34" aria-label="Kitap ilerlemesi"></progress><button id="zoom" class="text-button" aria-pressed="false" aria-label="Sayfayı yakınlaştır">＋</button></div>
+      <div class="playback">
+        <button id="prev" class="nav-button" aria-label="Önceki sayfa"><span aria-hidden="true">‹</span><small>Önceki</small></button>
+        <button id="back10" class="small-player" aria-label="10 saniye geri" disabled><span aria-hidden="true">↶</span><small>10 sn</small></button>
+        <button id="listen" class="play-button" aria-label="Dinle" disabled><span id="playIcon" aria-hidden="true">▶</span><small id="playLabel">Dinle</small></button>
+        <button id="forward10" class="small-player" aria-label="10 saniye ileri" disabled><span aria-hidden="true">↷</span><small>10 sn</small></button>
+        <button id="next" class="nav-button" aria-label="Sonraki sayfa"><span aria-hidden="true">›</span><small>Sonraki</small></button>
+      </div>
+      <div id="seekRow" class="seek-row" hidden><span id="timeNow">0:00</span><input id="seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="Seslendirme konumu"><span id="timeTotal">0:00</span></div>
+      <div class="reader-options">
+        <label class="switch-label"><input type="checkbox" id="auto"><span class="switch" aria-hidden="true"></span><span>Otomatik oku</span></label>
+        <button class="option-btn" id="speedQuick" aria-label="Seslendirme hızı">1×</button>
+        <button class="option-btn" id="textOpen" aria-label="Sayfanın erişilebilir metni">Aa</button>
+        <button class="option-btn" id="focusMode" aria-label="Odak modu" aria-pressed="false">◉</button>
+        <button class="option-btn" id="settingsReader" aria-label="Okuma ayarları">⚙</button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+    <audio id="audio" preload="metadata" hidden></audio>
+    <div id="celebration" class="celebration" hidden role="status"><strong>Harika! Hikâyeyi tamamladın.</strong><span>Yeni bir macera seni bekliyor.</span><button class="pill primary" id="dismissCelebration">Tamam</button></div>
+  </div>
+</dialog>
+<dialog id="sheet" aria-labelledby="sheetTitle" class="sheet">
+  <div class="sheet-header"><h2 id="sheetTitle"></h2><button class="icon-button" id="sheetClose" aria-label="Kapat">×</button></div>
+  <div id="sheetBody"></div>
+</dialog>
+<div id="flightLayer" aria-hidden="true"></div>
+</body>
+</html>
